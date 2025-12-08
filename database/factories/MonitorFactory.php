@@ -112,4 +112,19 @@ class MonitorFactory extends Factory
             'status' => Monitor::STATUS_DOWN,
         ]);
     }
+
+    /**
+     * Configure the monitor for Laravel Health checking.
+     */
+    public function laravelHealth(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'type' => Monitor::TYPE_LARAVEL_HEALTH,
+            'port' => 443,
+            'http_options' => [
+                'auth_token' => null,
+                'required_checks' => [],
+            ],
+        ]);
+    }
 }

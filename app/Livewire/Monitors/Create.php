@@ -49,6 +49,11 @@ class Create extends Component
 
     public int $ssl_critical_days = 7;
 
+    // Laravel Health options
+    public string $laravel_auth_token = '';
+
+    public string $laravel_required_checks = '';
+
     public function mount(?int $id = null): void
     {
         if ($id) {
@@ -77,6 +82,11 @@ class Create extends Component
             if ($monitor->ssl_options) {
                 $this->ssl_warning_days = $monitor->ssl_options['warning_days'] ?? 30;
                 $this->ssl_critical_days = $monitor->ssl_options['critical_days'] ?? 7;
+            }
+
+            if ($monitor->type === Monitor::TYPE_LARAVEL_HEALTH && $monitor->http_options) {
+                $this->laravel_auth_token = $monitor->http_options['auth_token'] ?? '';
+                $this->laravel_required_checks = implode(',', $monitor->http_options['required_checks'] ?? []);
             }
         }
     }
@@ -127,6 +137,17 @@ class Create extends Component
                 'body' => $this->http_body ?: null,
                 'expected_status' => array_map('intval', explode(',', $this->expected_status)),
                 'expected_body' => $this->expected_body ?: null,
+            ];
+        }
+
+        if ($this->type === Monitor::TYPE_LARAVEL_HEALTH) {
+            $requiredChecks = $this->laravel_required_checks
+                ? array_map('trim', explode(',', $this->laravel_required_checks))
+                : [];
+
+            $httpOptions = [
+                'auth_token' => $this->laravel_auth_token ?: null,
+                'required_checks' => array_filter($requiredChecks),
             ];
         }
 

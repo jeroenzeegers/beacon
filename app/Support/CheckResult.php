@@ -17,6 +17,7 @@ class CheckResult
         public readonly ?int $responseSize = null,
         public readonly ?array $sslInfo = null,
         public readonly ?array $dnsInfo = null,
+        public readonly ?array $laravelHealthInfo = null,
     ) {}
 
     public static function success(
@@ -26,6 +27,7 @@ class CheckResult
         ?int $responseSize = null,
         ?array $sslInfo = null,
         ?array $dnsInfo = null,
+        ?array $laravelHealthInfo = null,
     ): self {
         return new self(
             status: Monitor::STATUS_UP,
@@ -35,6 +37,7 @@ class CheckResult
             responseSize: $responseSize,
             sslInfo: $sslInfo,
             dnsInfo: $dnsInfo,
+            laravelHealthInfo: $laravelHealthInfo,
         );
     }
 
@@ -44,6 +47,7 @@ class CheckResult
         ?int $statusCode = null,
         ?array $responseHeaders = null,
         ?array $sslInfo = null,
+        ?array $laravelHealthInfo = null,
     ): self {
         return new self(
             status: Monitor::STATUS_DOWN,
@@ -52,6 +56,7 @@ class CheckResult
             errorMessage: $errorMessage,
             responseHeaders: $responseHeaders,
             sslInfo: $sslInfo,
+            laravelHealthInfo: $laravelHealthInfo,
         );
     }
 
@@ -60,6 +65,7 @@ class CheckResult
         int $responseTime,
         ?int $statusCode = null,
         ?array $sslInfo = null,
+        ?array $laravelHealthInfo = null,
     ): self {
         return new self(
             status: Monitor::STATUS_DEGRADED,
@@ -67,6 +73,7 @@ class CheckResult
             statusCode: $statusCode,
             errorMessage: $reason,
             sslInfo: $sslInfo,
+            laravelHealthInfo: $laravelHealthInfo,
         );
     }
 
@@ -96,6 +103,7 @@ class CheckResult
             'response_size' => $this->responseSize,
             'ssl_info' => $this->sslInfo,
             'dns_info' => $this->dnsInfo,
+            'laravel_health_info' => $this->laravelHealthInfo,
         ], fn ($value) => $value !== null);
     }
 }

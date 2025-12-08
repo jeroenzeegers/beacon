@@ -115,6 +115,53 @@
                         </div>
                     @endif
 
+                    <!-- Laravel Health Options -->
+                    @if($type === 'laravel_health')
+                        <div class="border-t border-white/5 pt-6">
+                            <h3 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                </svg>
+                                Laravel Health Options
+                            </h3>
+
+                            <div class="space-y-4">
+                                <!-- Auth Token -->
+                                <div>
+                                    <label for="laravel_auth_token" class="block text-sm font-medium text-gray-300 mb-2">Bearer Token (Optional)</label>
+                                    <input wire:model="laravel_auth_token" type="password" id="laravel_auth_token" class="input-liquid block w-full" placeholder="your-secret-token">
+                                    <p class="mt-2 text-sm text-gray-500">Authentication token for the health endpoint</p>
+                                </div>
+
+                                <!-- Required Checks -->
+                                <div>
+                                    <label for="laravel_required_checks" class="block text-sm font-medium text-gray-300 mb-2">Required Checks (Optional)</label>
+                                    <input wire:model="laravel_required_checks" type="text" id="laravel_required_checks" class="input-liquid block w-full" placeholder="database,cache,queue">
+                                    <p class="mt-2 text-sm text-gray-500">Comma-separated list of checks that must pass (e.g., database, cache, queue, redis, storage)</p>
+                                </div>
+
+                                <!-- Timeout -->
+                                <div>
+                                    <label for="timeout" class="block text-sm font-medium text-gray-300 mb-2">Timeout (seconds)</label>
+                                    <input wire:model="timeout" type="number" id="timeout" class="input-liquid block w-full" placeholder="30">
+                                    @error('timeout') <p class="mt-2 text-sm text-red-400">{{ $message }}</p> @enderror
+                                </div>
+                            </div>
+
+                            <div class="mt-4 p-4 rounded-xl bg-white/5 border border-white/10">
+                                <h4 class="text-sm font-medium text-gray-300 mb-2">Expected Response Format</h4>
+                                <pre class="text-xs text-gray-400 overflow-x-auto"><code>{
+  "status": "healthy",
+  "checks": {
+    "database": { "status": "up", "latency_ms": 5 },
+    "cache": { "status": "up" },
+    "queue": { "status": "up", "pending_jobs": 0 }
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                    @endif
+
                     <!-- SSL Options -->
                     @if($type === 'ssl_expiry')
                         <div class="border-t border-white/5 pt-6">

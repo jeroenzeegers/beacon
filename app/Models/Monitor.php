@@ -26,6 +26,8 @@ class Monitor extends Model
 
     public const TYPE_SSL_EXPIRY = 'ssl_expiry';
 
+    public const TYPE_LARAVEL_HEALTH = 'laravel_health';
+
     public const STATUS_UP = 'up';
 
     public const STATUS_DOWN = 'down';
@@ -159,6 +161,7 @@ class Monitor extends Model
             'response_size' => $data['response_size'] ?? null,
             'ssl_info' => $data['ssl_info'] ?? null,
             'dns_info' => $data['dns_info'] ?? null,
+            'laravel_health_info' => $data['laravel_health_info'] ?? null,
             'checked_from' => $data['checked_from'] ?? config('app.region', 'default'),
             'checked_at' => $now,
         ]);
@@ -229,6 +232,7 @@ class Monitor extends Model
             self::TYPE_TCP => 'TCP Port',
             self::TYPE_PING => 'Ping',
             self::TYPE_SSL_EXPIRY => 'SSL Certificate',
+            self::TYPE_LARAVEL_HEALTH => 'Laravel Health',
         ];
     }
 }

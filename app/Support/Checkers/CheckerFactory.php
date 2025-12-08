@@ -17,6 +17,7 @@ class CheckerFactory
         $this->registerChecker(new TcpChecker);
         $this->registerChecker(new PingChecker);
         $this->registerChecker(new SslExpiryChecker);
+        $this->registerChecker(new LaravelHealthChecker);
     }
 
     public function registerChecker(CheckerInterface $checker): void

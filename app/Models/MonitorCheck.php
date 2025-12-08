@@ -23,6 +23,7 @@ class MonitorCheck extends Model
         'response_size',
         'ssl_info',
         'dns_info',
+        'laravel_health_info',
         'checked_from',
         'checked_at',
     ];
@@ -34,6 +35,7 @@ class MonitorCheck extends Model
         'response_size' => 'integer',
         'ssl_info' => 'array',
         'dns_info' => 'array',
+        'laravel_health_info' => 'array',
         'checked_at' => 'datetime',
     ];
 
